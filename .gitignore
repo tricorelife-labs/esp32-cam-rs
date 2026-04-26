@@ -1,0 +1,10 @@
+target/
+Cargo.lock
+*.bin
+*.elf
+*.hex
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

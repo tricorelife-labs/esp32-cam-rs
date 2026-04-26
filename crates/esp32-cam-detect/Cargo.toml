@@ -1,0 +1,26 @@
+[package]
+name = "esp32-cam-detect"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Auto-detect which camera sensor is connected by probing I2C"
+categories = ["embedded", "hardware-support", "no-std"]
+keywords = ["esp32", "camera", "detect", "ov2640"]
+
+[dependencies]
+esp32-cam-traits = { path = "../esp32-cam-traits", version = "0.1" }
+esp32-cam-ov2640 = { path = "../esp32-cam-ov2640", version = "0.1", optional = true }
+esp32-cam-ov5640 = { path = "../esp32-cam-ov5640", version = "0.1", optional = true }
+esp32-cam-ov7670 = { path = "../esp32-cam-ov7670", version = "0.1", optional = true }
+esp32-cam-gc0308 = { path = "../esp32-cam-gc0308", version = "0.1", optional = true }
+embedded-hal.workspace = true
+
+[features]
+default = ["ov2640"]
+all = ["ov2640", "ov5640", "ov7670", "gc0308"]
+ov2640 = ["dep:esp32-cam-ov2640"]
+ov5640 = ["dep:esp32-cam-ov5640"]
+ov7670 = ["dep:esp32-cam-ov7670"]
+gc0308 = ["dep:esp32-cam-gc0308"]

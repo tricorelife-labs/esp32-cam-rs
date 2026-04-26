@@ -1,0 +1,29 @@
+[package]
+name = "esp32-cam"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "ESP32-S3 LCD_CAM-based camera capture (no_std, esp-hal)"
+categories = ["embedded", "hardware-support", "no-std"]
+keywords = ["esp32", "esp32s3", "camera", "lcd_cam", "dma"]
+
+[dependencies]
+esp32-cam-traits = { path = "../esp32-cam-traits", version = "0.1" }
+embedded-hal.workspace = true
+embedded-hal-async.workspace = true
+log.workspace = true
+heapless.workspace = true
+
+# esp-hal 是可选依赖，让单元测试可以在 host 上跑。
+# 编译目标 ESP32-S3 时启用 feature。
+esp-hal = { workspace = true, optional = true }
+esp-alloc = { workspace = true, optional = true }
+embassy-time = { workspace = true, optional = true }
+static_cell = { workspace = true, optional = true }
+
+[features]
+default = ["esp32s3"]
+esp32s3 = ["dep:esp-hal", "dep:esp-alloc", "dep:embassy-time", "dep:static_cell", "esp-hal/esp32s3"]
+# 后续可加 esp32 / esp32s2 支持

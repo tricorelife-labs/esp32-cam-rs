@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/esp32-cam-traits",
+    "crates/esp32-cam",
+    "crates/esp32-cam-ov2640",
+    "crates/esp32-cam-ov5640",
+    "crates/esp32-cam-ov7670",
+    "crates/esp32-cam-gc0308",
+    "crates/esp32-cam-detect",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/tricorelife/esp32-cam-rs"
+authors = ["esp32-cam-rs contributors"]
+rust-version = "1.84"
+
+[workspace.dependencies]
+embedded-hal = "1.0"
+embedded-hal-async = "1.0"
+embedded-io = "0.6"
+embedded-io-async = "0.6"
+esp-hal = { version = "1.0.0", default-features = false }
+esp-alloc = "0.8"
+esp-backtrace = { version = "0.17", features = ["panic-handler", "println"] }
+esp-println = { version = "0.16", features = ["log"] }
+embassy-executor = "0.9"
+embassy-time = "0.5"
+heapless = "0.8"
+log = "0.4"
+critical-section = "1.2"
+static_cell = "2.1"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+debug-assertions = false
+incremental = false
+lto = "fat"
+opt-level = "s"
+overflow-checks = false
+
+[profile.dev]
+debug = 2
+debug-assertions = true
+opt-level = "z"

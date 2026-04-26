@@ -1,0 +1,15 @@
+[package]
+name = "esp32-cam-ov7670"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Pure-Rust OV7670 (VGA) camera sensor driver — STUB / WIP"
+categories = ["embedded", "hardware-support", "no-std"]
+keywords = ["esp32", "camera", "ov7670", "sensor"]
+
+[dependencies]
+esp32-cam-traits = { path = "../esp32-cam-traits", version = "0.1" }
+embedded-hal.workspace = true
+log.workspace = true
