@@ -1,5 +1,9 @@
 # esp32-cam-rs
 
+[![CI](https://github.com/tricorelife-labs/esp32-cam-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/tricorelife-labs/esp32-cam-rs/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
+[![Status: WIP](https://img.shields.io/badge/Status-WIP-orange.svg)](#status)
+
 > 纯 Rust + `no_std` + `esp-hal` 的 ESP32-S3 摄像头驱动框架，支持多种主流 CMOS 传感器。
 
 ## 特性

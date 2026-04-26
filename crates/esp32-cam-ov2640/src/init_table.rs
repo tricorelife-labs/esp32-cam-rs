@@ -230,7 +230,7 @@ pub const SETTINGS_TO_CIF: &[(u8, u8)] = &[
     (VHYX, 0x00),
     (TEST, 0x00),
     (CTRL2, CTRL2_DCW_EN | 0x1D),
-    (CTRLI, CTRLI_LP_DP | 0x00),
+    (CTRLI, CTRLI_LP_DP),
 ];
 
 /// 切到 SVGA 模式（传感器内部 800×600）。
@@ -273,7 +273,7 @@ pub const SETTINGS_TO_SVGA: &[(u8, u8)] = &[
     (VHYX, 0x00),
     (TEST, 0x00),
     (CTRL2, CTRL2_DCW_EN | 0x1D),
-    (CTRLI, CTRLI_LP_DP | 0x00),
+    (CTRLI, CTRLI_LP_DP),
 ];
 
 /// 切到 UXGA 模式（传感器内部 1600×1200）。
