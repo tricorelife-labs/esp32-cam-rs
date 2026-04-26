@@ -26,24 +26,28 @@ impl Framesize {
     pub const fn dims(self) -> (u16, u16) {
         match self {
             Self::QQVGA => (160, 120),
-            Self::QCIF  => (176, 144),
+            Self::QCIF => (176, 144),
             Self::HQVGA => (240, 176),
-            Self::QVGA  => (320, 240),
-            Self::CIF   => (400, 296),
-            Self::HVGA  => (480, 320),
-            Self::VGA   => (640, 480),
-            Self::SVGA  => (800, 600),
-            Self::XGA   => (1024, 768),
-            Self::HD    => (1280, 720),
-            Self::SXGA  => (1280, 1024),
-            Self::UXGA  => (1600, 1200),
-            Self::QXGA  => (2048, 1536),
+            Self::QVGA => (320, 240),
+            Self::CIF => (400, 296),
+            Self::HVGA => (480, 320),
+            Self::VGA => (640, 480),
+            Self::SVGA => (800, 600),
+            Self::XGA => (1024, 768),
+            Self::HD => (1280, 720),
+            Self::SXGA => (1280, 1024),
+            Self::UXGA => (1600, 1200),
+            Self::QXGA => (2048, 1536),
             Self::QSXGA => (2592, 1944),
         }
     }
 
-    pub const fn width(self) -> u16 { self.dims().0 }
-    pub const fn height(self) -> u16 { self.dims().1 }
+    pub const fn width(self) -> u16 {
+        self.dims().0
+    }
+    pub const fn height(self) -> u16 {
+        self.dims().1
+    }
 
     /// 总像素数。
     pub const fn pixels(self) -> u32 {

@@ -22,11 +22,11 @@ pub enum Error<SensorErr: core::fmt::Debug> {
 /// `Camera` 构造配置。
 #[derive(Clone, Copy, Debug)]
 pub struct CameraConfig {
-    pub xclk_hz: u32,           // XCLK 频率，默认 24_000_000
-    pub framesize: Framesize,   // 默认分辨率
-    pub format: PixelFormat,    // 默认输出格式
-    pub use_psram: bool,        // 帧缓冲是否分配在 PSRAM
-    pub double_buffer: bool,    // 是否启用 ping-pong 双缓冲
+    pub xclk_hz: u32,         // XCLK 频率，默认 24_000_000
+    pub framesize: Framesize, // 默认分辨率
+    pub format: PixelFormat,  // 默认输出格式
+    pub use_psram: bool,      // 帧缓冲是否分配在 PSRAM
+    pub double_buffer: bool,  // 是否启用 ping-pong 双缓冲
 }
 
 impl Default for CameraConfig {

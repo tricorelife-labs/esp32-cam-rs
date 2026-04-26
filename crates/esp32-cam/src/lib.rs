@@ -22,9 +22,9 @@
 #[cfg(feature = "esp32s3")]
 mod camera;
 #[cfg(feature = "esp32s3")]
-mod xclk;
-#[cfg(feature = "esp32s3")]
 mod psram_alloc;
+#[cfg(feature = "esp32s3")]
+mod xclk;
 
 #[cfg(feature = "esp32s3")]
 pub use camera::{Camera, CameraConfig, Error};

@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  # 在 host stable Rust 上 check 不依赖 esp-hal 的 crate。
+  # 这一关验证 trait 设计 + driver 逻辑的可移植性。
+  check-host:
+    name: Check (host, stable)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Check traits crate
+        run: cargo check -p esp32-cam-traits --all-features
+
+      - name: Check sensor drivers
+        run: |
+          cargo check -p esp32-cam-ov2640
+          cargo check -p esp32-cam-ov5640
+          cargo check -p esp32-cam-ov7670
+          cargo check -p esp32-cam-gc0308
+
+      - name: Check detect crate (default features)
+        run: cargo check -p esp32-cam-detect
+
+      - name: Check detect crate (all sensors)
+        run: cargo check -p esp32-cam-detect --features all
+
+      - name: Check main crate (no_default_features)
+        run: cargo check -p esp32-cam --no-default-features
+
+      - name: Clippy
+        run: |
+          cargo clippy -p esp32-cam-traits -- -D warnings
+          cargo clippy -p esp32-cam-ov2640 -- -D warnings
+          cargo clippy -p esp32-cam-ov5640 -- -D warnings
+          cargo clippy -p esp32-cam-ov7670 -- -D warnings
+          cargo clippy -p esp32-cam-gc0308 -- -D warnings
+          cargo clippy -p esp32-cam-detect -- -D warnings
+
+  # 在 ESP32-S3 target 上做编译验证。需要 espup 工具链。
+  # 这一关验证 esp-hal 集成 + 实际 cross-compile。
+  build-esp32s3:
+    name: Build (xtensa-esp32s3-none-elf)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install espup
+        run: |
+          cargo install espup --locked
+          espup install --targets esp32s3
+          echo "$HOME/export-esp.sh" >> $GITHUB_PATH
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build esp32-cam (esp32s3)
+        run: |
+          source ~/export-esp.sh
+          cargo build -p esp32-cam --target xtensa-esp32s3-none-elf --features esp32s3
+
+  # 测试可单独发布到 crates.io（每个 crate 独立 publish dry-run）
+  publish-dry-run:
+    name: Publish dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo publish -p esp32-cam-traits --dry-run

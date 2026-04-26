@@ -9,9 +9,7 @@
 #![no_std]
 
 use embedded_hal::i2c::I2c;
-use esp32_cam_traits::{
-    CameraSensor, Framesize, PixelFormat, Resolution, SensorInfo, SensorKind,
-};
+use esp32_cam_traits::{CameraSensor, Framesize, PixelFormat, Resolution, SensorInfo, SensorKind};
 
 pub const I2C_ADDR: u8 = 0x3C;
 pub const PRODUCT_ID: u16 = 0x5640;
@@ -68,9 +66,19 @@ where
         crate::probe(i2c)
     }
 
-    fn init(&mut self) -> Result<(), Self::Error> { Err(Error::NotImplemented) }
-    fn set_framesize(&mut self, _: Framesize) -> Result<Framesize, Self::Error> { Err(Error::NotImplemented) }
-    fn set_format(&mut self, _: PixelFormat) -> Result<(), Self::Error> { Err(Error::NotImplemented) }
-    fn current_resolution(&self) -> Resolution { Resolution::new(0, 0) }
-    fn current_bytes_per_pixel(&self) -> u8 { 0 }
+    fn init(&mut self) -> Result<(), Self::Error> {
+        Err(Error::NotImplemented)
+    }
+    fn set_framesize(&mut self, _: Framesize) -> Result<Framesize, Self::Error> {
+        Err(Error::NotImplemented)
+    }
+    fn set_format(&mut self, _: PixelFormat) -> Result<(), Self::Error> {
+        Err(Error::NotImplemented)
+    }
+    fn current_resolution(&self) -> Resolution {
+        Resolution::new(0, 0)
+    }
+    fn current_bytes_per_pixel(&self) -> u8 {
+        0
+    }
 }
