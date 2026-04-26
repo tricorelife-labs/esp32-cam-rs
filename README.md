@@ -29,9 +29,22 @@
 
 - **MCU**：ESP32-S3（必须，因为依赖 LCD_CAM 外设）
 - **PSRAM**：≥ 2 MB（推荐 8 MB）— 任何带 `R2`/`R8`/`R16` 后缀的模块均可
-- **推荐板型**：
-  - ESP32-S3-EYE（自带 OV2640，开箱即用）
-  - ESP32-S3-DevKitC-1-N8R8（外接 OV2640 模块）
+
+## 兼容硬件（直接验证目标）
+
+esp32-cam-rs 把 [小智 (xiaozhi-esp32)](https://github.com/78/xiaozhi-esp32) 项目的
+**全部 9 块带摄像头开发板**作为首要验证目标 —— 这些板子已把 OV2640
+焊好，引脚配置在 `boards.rs` 模块全部预定义。详见 [docs/XIAOZHI_BOARDS.md](docs/XIAOZHI_BOARDS.md)。
+
+| 板子 | 摄像头 | 推荐度 |
+|------|--------|--------|
+| ESP32-S3-EYE / bread-compact-wifi-s3cam / kevin-sp-v3/v4-dev | OV2640 | ⭐⭐⭐ 共享标准引脚布局 |
+| df-s3-ai-cam（DFRobot 成品 ¥200）| OV2640 | ⭐⭐⭐ 即买即用 |
+| lichuang-dev（立创 ¥150）| OV2640 | ⭐⭐⭐ 国内常见 |
+| atoms3r-cam-m12-echo-base（M5Stack）| M12 镜头 | ⭐⭐ |
+| esp32s3-korvo2-v3（Espressif 官方）| OV2640 | ⭐⭐⭐ |
+| m5stack-core-s3 | OV3660 | ⭐⭐ |
+| waveshare-s3-audio-board | 外接 | ⭐⭐ |
 
 ## 快速开始
 

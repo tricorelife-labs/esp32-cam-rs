@@ -22,6 +22,9 @@
 // 协议层（不依赖 esp-hal，host 测试可用）
 pub mod vcam;
 
+// 已知开发板的引脚配置常量
+pub mod boards;
+
 #[cfg(feature = "esp32s3")]
 mod camera;
 #[cfg(feature = "esp32s3")]
