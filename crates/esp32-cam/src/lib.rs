@@ -19,6 +19,9 @@
 
 #![no_std]
 
+// 协议层（不依赖 esp-hal，host 测试可用）
+pub mod vcam;
+
 #[cfg(feature = "esp32s3")]
 mod camera;
 #[cfg(feature = "esp32s3")]

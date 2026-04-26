@@ -39,3 +39,25 @@ impl PixelFormat {
         matches!(self, Self::Jpeg)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bytes_per_pixel_correct() {
+        assert_eq!(PixelFormat::Rgb565.bytes_per_pixel(), 2);
+        assert_eq!(PixelFormat::Yuv422.bytes_per_pixel(), 2);
+        assert_eq!(PixelFormat::Grayscale.bytes_per_pixel(), 1);
+        assert_eq!(PixelFormat::Raw8.bytes_per_pixel(), 1);
+        assert_eq!(PixelFormat::Raw10.bytes_per_pixel(), 2);
+        assert_eq!(PixelFormat::Jpeg.bytes_per_pixel(), 0);
+    }
+
+    #[test]
+    fn jpeg_is_compressed() {
+        assert!(PixelFormat::Jpeg.is_compressed());
+        assert!(!PixelFormat::Rgb565.is_compressed());
+        assert!(!PixelFormat::Yuv422.is_compressed());
+    }
+}

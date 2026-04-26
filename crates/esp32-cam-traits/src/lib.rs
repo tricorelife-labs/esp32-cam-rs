@@ -1,5 +1,12 @@
+//! 公共 trait 与类型定义，供所有 esp32-cam-rs driver crate 实现。
+//!
+//! 详见 [`CameraSensor`] trait。
+//!
+//! ```ignore
+//! use esp32_cam_traits::{CameraSensor, Framesize, PixelFormat};
+//! ```
+
 #![no_std]
-#![doc = include_str!("../../../README.md")]
 
 mod format;
 mod resolution;

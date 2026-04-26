@@ -33,7 +33,29 @@ All notable changes to this project will be documented in this file.
 - ✅ 4 个 driver crate 在 host 下 `cargo check` 通过
 - ✅ detect crate 在 host 下 `cargo check` 通过
 - ✅ esp32-cam (主 crate, --no-default-features) 在 host 下 `cargo check` 通过
+- ✅ 9 个单元测试全部通过（traits 格式/分辨率 6 个 + vcam 协议 3 个）
 - ⏳ esp-hal 集成 + 实际 ESP32-S3 烧录验证：等硬件到货后
+
+### Added — 第 2 轮迭代
+
+- **OV2640 寄存器表完整移植**（从 `espressif/esp32-camera v2.1.2`）：
+  - SETTINGS_CIF 上电主序列（170 行寄存器写入）
+  - SETTINGS_TO_CIF / SVGA / UXGA 三个传感器模式切换序列
+  - SETTINGS_JPEG / RGB565 / YUV422 三个格式切换序列
+  - RATIO_TABLE 9 种 aspect ratio
+  - BRIGHTNESS / CONTRAST / SATURATION / AGC_GAIN 调节表
+- **OV2640 driver 完整方法实现**：
+  - `init` / `set_framesize` / `set_format` 全部可用
+  - `set_flip` / `set_brightness` / `set_contrast` / `set_saturation`
+  - `set_aspect_ratio` 支持 9 种宽高比
+- **VCAM 协议**：从 voice-agent-mcp 移植轻量级视频流协议到主 crate
+  - 握手序列化 + 帧头序列化
+  - 含 3 个单元测试
+- **CI workflow** (.github/workflows/ci.yml)：
+  - host 端 fmt + clippy + check + test 全部检查
+  - ESP32-S3 真实编译（espup 工具链）
+  - publish dry-run 验证可发布性
+- **PR 模板** + 新增传感器贡献检查清单
 
 ## 路线图
 

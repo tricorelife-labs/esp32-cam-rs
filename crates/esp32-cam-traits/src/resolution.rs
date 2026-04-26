@@ -78,3 +78,37 @@ impl From<Framesize> for Resolution {
         Self::new(w, h)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dims_correct() {
+        assert_eq!(Framesize::QVGA.dims(), (320, 240));
+        assert_eq!(Framesize::VGA.dims(), (640, 480));
+        assert_eq!(Framesize::UXGA.dims(), (1600, 1200));
+        assert_eq!(Framesize::QSXGA.dims(), (2592, 1944));
+    }
+
+    #[test]
+    fn pixel_count() {
+        assert_eq!(Framesize::QVGA.pixels(), 320 * 240);
+        assert_eq!(Framesize::VGA.pixels(), 640 * 480);
+        assert_eq!(Framesize::UXGA.pixels(), 1600 * 1200);
+    }
+
+    #[test]
+    fn from_framesize() {
+        let r: Resolution = Framesize::QVGA.into();
+        assert_eq!(r, Resolution::new(320, 240));
+        assert_eq!(r.pixels(), 76_800);
+    }
+
+    #[test]
+    fn frame_buffer_size_qvga_rgb565() {
+        // 验证设计意图：QVGA RGB565 帧缓冲恰好 150 KB
+        let pixels = Framesize::QVGA.pixels();
+        assert_eq!(pixels * 2, 153_600);
+    }
+}
